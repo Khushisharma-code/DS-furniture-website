@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171411" />
+    <title>DS Furniture | Crafted for the life you live</title>
+    <link rel="icon" type="image/png" href="LOGO.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --ink: #181411;
+        --espresso: #2b1c15;
+        --walnut: #573622;
+        --cream: #f7f5f0;
+        --paper: #fffdf9;
+        --gold: #d0a64a;
+        --line: rgba(24, 20, 17, 0.13);
+        --muted: #716962;
+        --glass: rgba(255, 255, 255, 0.1);
+        --shadow: 0 20px 55px rgba(32, 20, 11, 0.11);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.6;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        border: 0;
+        cursor: pointer;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .eyebrow:before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--gold);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+        font-weight: 600;
+        line-height: 1.06;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(36px, 4.2vw, 62px);
+        letter-spacing: -0.04em;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .wrap {
+        width: min(1180px, calc(100% - 48px));
+        margin: auto;
+      }
+      .announce {
+        background: #100e0c;
+        color: #ded7ce;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        padding: 9px 20px;
+        text-align: center;
+      }
+      .announce b {
+        color: var(--gold);
+        font-weight: 500;
+      }
+      .site-header {
+        position: absolute;
+        z-index: 10;
+        top: 35px;
+        left: 0;
+        width: 100%;
+        color: #fff;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.19);
+        background: rgba(24, 19, 15, 0.47);
+        backdrop-filter: blur(18px);
+        border-radius: 3px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .brand img {
+        width: 35px;
+        height: 35px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 50%;
+        filter: brightness(1.4);
+      }
+      .nav-links {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+        margin-left: auto;
+        margin-right: 28px;
+      }
+      .nav-links a {
+        font-size: 12px;
+        color: #f5f0eb;
+        transition: color 0.25s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .nav-actions {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .icon-btn {
+        position: relative;
+        background: transparent;
+        color: #fff;
+        width: 30px;
+        height: 30px;
+      }
+      .cart-count {
+        position: absolute;
+        top: -7px;
+        right: -5px;
+        background: var(--gold);
+        color: var(--ink);
+        border-radius: 50%;
+        font-size: 10px;
+        width: 17px;
+        height: 17px;
+        display: grid;
+        place-items: center;
+      }
+      .menu-btn {
+        display: none;
+      }
+      .hero {
+        min-height: 790px;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(20, 14, 11, 0.9) 10%,
+            rgba(20, 14, 11, 0.58) 52%,
+            rgba(20, 14, 11, 0.25)
+          ),
+          url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2200&q=88")
+            center/cover;
+        position: relative;
+        color: #fff;
+        display: flex;
+        align-items: center;
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(20, 14, 11, 0.65),
+          transparent 35%
+        );
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        padding-top: 95px;
+        max-width: 710px;
+      }
+      .hero h1 {
+        font-size: clamp(49px, 6.1vw, 88px);
+        letter-spacing: -0.05em;
+        margin: 20px 0 24px;
+      }
+      .hero p {
+        font-size: 17px;
+        max-width: 540px;
+        color: #eee5da;
+      }
+      .actions {
+        display: flex;
+        gap: 13px;
+        margin-top: 35px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        padding: 14px 21px;
+        border-radius: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 10px;
+        font-weight: 700;
+        transition:
+          transform 0.25s,
+          background 0.25s,
+          box-shadow 0.25s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: var(--ink);
+        box-shadow: 0 8px 20px rgba(208, 166, 74, 0.22);
+      }
+      .btn-outline {
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .stats {
+        position: absolute;
+        z-index: 2;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(20, 14, 11, 0.3);
+        backdrop-filter: blur(10px);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat {
+        padding: 24px 18px;
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+      }
+      .stat:last-child {
+        border: 0;
+      }
+      .stat small {
+        display: block;
+        margin-top: 5px;
+        font-family: "DM Sans";
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: #c8bfb7;
+      }
+      .section {
+        padding: 115px 0;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 30px;
+        margin-bottom: 47px;
+      }
+      .section-head p {
+        max-width: 370px;
+        font-size: 14px;
+      }
+      .category-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr 1fr;
+        grid-template-rows: 285px 285px;
+        gap: 16px;
+      }
+      .category {
+        position: relative;
+        overflow: hidden;
+        color: white;
+        border-radius: 4px;
+        background: #2a1c14;
+      }
+      .category:first-child {
+        grid-row: span 2;
+      }
+      .category img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s;
+      }
+      .category:hover img {
+        transform: scale(1.06);
+      }
+      .category:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(19, 12, 8, 0.8),
+          transparent 65%
+        );
+      }
+      .category-info {
+        position: absolute;
+        z-index: 1;
+        bottom: 23px;
+        left: 25px;
+        right: 20px;
+      }
+      .category h3 {
+        font-size: 27px;
+      }
+      .category-info p {
+        font-size: 12px;
+        color: #e4dbd2;
+        margin-top: 5px;
+      }
+      .category-link {
+        display: inline-flex;
+        margin-top: 14px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+      }
+      .tint {
+        background: linear-gradient(135deg, #2b1b13, #75523a);
+      }
+      .light-band {
+        background: var(--paper);
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .split-copy p {
+        font-size: 15px;
+        max-width: 470px;
+        margin-top: 22px;
+      }
+      .split-copy .btn {
+        margin-top: 27px;
+      }
+      .showcase {
+        position: relative;
+        height: 480px;
+      }
+      .showcase-main {
+        width: 82%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      .showcase-card {
+        position: absolute;
+        right: 0;
+        bottom: 28px;
+        width: 48%;
+        padding: 24px;
+        background: rgba(255, 253, 249, 0.88);
+        backdrop-filter: blur(16px);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+      .showcase-card strong {
+        display: block;
+        font-family: "Playfair Display";
+        font-size: 23px;
+      }
+      .showcase-card p {
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      .membership {
+        background: linear-gradient(125deg, #271a13, #49301e);
+        color: white;
+      }
+      .membership p {
+        color: #d3c8bc;
+      }
+      .membership .section-head {
+        margin-bottom: 35px;
+      }
+      .tiers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+      .tier {
+        padding: 31px 27px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(12px);
+        border-radius: 4px;
+        position: relative;
+      }
+      .tier.featured {
+        background: rgba(208, 166, 74, 0.14);
+        border-color: rgba(208, 166, 74, 0.55);
+        transform: translateY(-13px);
+      }
+      .tier-tag {
+        position: absolute;
+        right: 20px;
+        top: 18px;
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 9px;
+      }
+      .tier h3 {
+        font-size: 26px;
+      }
+      .price {
+        font-family: "Playfair Display";
+        font-size: 35px;
+        margin: 21px 0 25px;
+        color: #fff;
+      }
+      .price small {
+        font: 11px "DM Sans";
+        color: #c6b8aa;
+      }
+      .benefits {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .benefits li {
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        color: #e2d9d0;
+      }
+      .benefits i {
+        color: var(--gold);
+        margin-right: 8px;
+      }
+      .tier .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+      }
+      .project {
+        background: var(--paper);
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(30, 20, 13, 0.05);
+      }
+      .project img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+      .project-copy {
+        padding: 20px;
+      }
+      .project-copy small {
+        color: var(--gold);
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 0.13em;
+      }
+      .project h3 {
+        font-size: 24px;
+        margin: 9px 0 7px;
+      }
+      .project p {
+        font-size: 12px;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .feature {
+        padding: 35px 20px;
+        border-right: 1px solid var(--line);
+      }
+      .feature:last-child {
+        border: 0;
+      }
+      .feature i {
+        font-size: 22px;
+        color: var(--gold);
+        margin-bottom: 27px;
+      }
+      .feature h3 {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      .feature p {
+        font-size: 12px;
+      }
+      .faq-wrap {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 95px;
+      }
+      .faq-list {
+        border-top: 1px solid var(--line);
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+      }
+      .faq-question {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        background: none;
+        text-align: left;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .faq-question i {
+        color: var(--gold);
+        transition: transform 0.3s;
+      }
+      .faq-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.35s;
+      }
+      .faq-answer div {
+        overflow: hidden;
+        color: var(--muted);
+        font-size: 13px;
+        padding-right: 35px;
+      }
+      .faq-item.open .faq-answer {
+        grid-template-rows: 1fr;
+      }
+      .faq-item.open .faq-answer div {
+        padding-bottom: 20px;
+      }
+      .faq-item.open .faq-question i {
+        transform: rotate(45deg);
+      }
+      .reviews {
+        background: #e9e0d4;
+      }
+      .review-shell {
+        max-width: 770px;
+        margin: auto;
+        text-align: center;
+      }
+      .quote-mark {
+        font-family: "Playfair Display";
+        font-size: 80px;
+        line-height: 0.7;
+        color: var(--gold);
+      }
+      .quote {
+        font: 24px/1.4 "Playfair Display";
+        margin: 19px 0 24px;
+        color: var(--ink);
+      }
+      .reviewer {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+        font-weight: 700;
+      }
+      .reviewer span {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        margin-top: 5px;
+        font-weight: 400;
+      }
+      .carousel-controls {
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 26px;
+      }
+      .carousel-controls button {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #c9bba9;
+        background: transparent;
+        color: var(--ink);
+        border-radius: 50%;
+      }
+      .footer {
+        background: var(--ink);
+        color: #fff;
+        padding: 78px 0 25px;
+      }
+      .newsletter {
+        display: flex;
+        justify-content: space-between;
+        gap: 35px;
+        align-items: end;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        padding-bottom: 55px;
+      }
+      .newsletter h2 {
+        font-size: 42px;
+      }
+      .newsletter p {
+        color: #b8aea5;
+        margin-top: 11px;
+        font-size: 13px;
+      }
+      .signup {
+        display: flex;
+        border-bottom: 1px solid #86796e;
+        width: min(370px, 100%);
+      }
+      .signup input {
+        flex: 1;
+        background: transparent;
+        border: 0;
+        color: white;
+        padding: 12px 0;
+        outline: 0;
+      }
+      .signup button {
+        background: none;
+        color: var(--gold);
+        padding: 12px 0 12px 15px;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 25px;
+        color: #978b82;
+        font-size: 11px;
+      }
+      .socials {
+        display: flex;
+        gap: 17px;
+      }
+      .socials a:hover {
+        color: var(--gold);
+      }
+      .wa {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 20;
+        background: #20b968;
+        color: #fff;
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        box-shadow: 0 8px 24px rgba(10, 90, 48, 0.3);
+        font-size: 23px;
+        animation: pulse 2.2s infinite;
+      }
+      .toast {
+        position: fixed;
+        z-index: 30;
+        right: 24px;
+        bottom: 90px;
+        background: var(--ink);
+        color: #fff;
+        border-left: 3px solid var(--gold);
+        padding: 13px 18px;
+        font-size: 12px;
+        opacity: 0;
+        transform: translateY(15px);
+        transition: 0.3s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: none;
+      }
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(17, 12, 8, 0.42);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+      }
+      .drawer-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .cart-drawer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(390px, 100%);
+        height: 100%;
+        padding: 28px;
+        background: var(--paper);
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+        box-shadow: -15px 0 45px rgba(0, 0, 0, 0.18);
+      }
+      .drawer-backdrop.open .cart-drawer { transform: none; }
+      .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+      .drawer-head h3 { font-size: 28px; }
+      .drawer-close { background: none; color: var(--ink); font-size: 18px; }
+      .drawer-body { padding: 32px 0; color: var(--muted); font-size: 13px; }
+      .drawer-body i { display: block; color: var(--gold); font-size: 24px; margin-bottom: 14px; }
+      .drawer-cta { width: 100%; justify-content: center; }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(32, 185, 104, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 12px rgba(32, 185, 104, 0);
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 900px) {
+        .nav-links {
+          gap: 13px;
+          margin-right: 12px;
+        }
+        .category-grid {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 250px 250px;
+        }
+        .category:first-child {
+          grid-row: span 2;
+        }
+        .features {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .feature:nth-child(3) {
+          border-right: 0;
+        }
+        .feature:nth-child(-n + 3) {
+          border-bottom: 1px solid var(--line);
+        }
+        .faq-wrap {
+          gap: 45px;
+        }
+      }
+      @media (max-width: 700px) {
+        .wrap {
+          width: min(100% - 32px, 550px);
+        }
+        .site-header {
+          top: 36px;
+        }
+        .nav {
+          padding: 11px 13px;
+        }
+        .menu-btn {
+          display: block;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 63px;
+          left: 0;
+          right: 0;
+          padding: 18px;
+          background: rgba(24, 19, 15, 0.96);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          flex-direction: column;
+          align-items: flex-start;
+          margin: 0;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .hero {
+          min-height: 760px;
+        }
+        .hero-content {
+          padding-top: 80px;
+        }
+        .hero h1 {
+          font-size: 48px;
+        }
+        .hero p {
+          font-size: 15px;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat {
+          padding: 14px 10px;
+          font-size: 15px;
+        }
+        .section {
+          padding: 75px 0;
+        }
+        .section-head {
+          display: block;
+          margin-bottom: 30px;
+        }
+        .section-head p {
+          margin-top: 15px;
+        }
+        .category-grid {
+          display: flex;
+          flex-direction: column;
+        }
+        .category {
+          height: 270px;
+        }
+        .category:first-child {
+          height: 330px;
+        }
+        .split,
+        .faq-wrap {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+        .showcase {
+          height: 380px;
+        }
+        .showcase-card {
+          width: 57%;
+          padding: 17px;
+        }
+        .showcase-card strong {
+          font-size: 18px;
+        }
+        .tiers,
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+        .tier.featured {
+          transform: none;
+        }
+        .features {
+          grid-template-columns: 1fr 1fr;
+        }
+        .feature:nth-child(3) {
+          border-right: 1px solid var(--line);
+        }
+        .feature:nth-child(2n) {
+          border-right: 0;
+        }
+        .feature:nth-child(-n + 4) {
+          border-bottom: 1px solid var(--line);
+        }
+        .newsletter {
+          display: block;
+          padding-bottom: 35px;
+        }
+        .newsletter h2 {
+          font-size: 36px;
+        }
+        .signup {
+          margin-top: 28px;
+        }
+        .footer-bottom {
+          display: block;
+        }
+        .footer-bottom .socials {
+          margin-top: 15px;
+        }
+        .quote {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="announce">
+      Free delivery across India on orders over ₹50,000 <b>•</b> Join DS Trade
+      Club for exclusive designer discounts
+    </div>
+    <header class="site-header">
+      <div class="wrap">
+        <nav class="nav">
+          <a class="brand" href="#top"
+            ><img src="LOGO.png" alt="DS Furniture logo" />DS Furniture</a
+          >
+          <div class="nav-links" id="navLinks">
+            <a href="#collections">Shop by Room</a><a href="#club">Trade Club</a
+            ><a href="#projects">Projects</a><a href="#faqs">FAQs</a>
+          </div>
+          <div class="nav-actions">
+            <button class="icon-btn" aria-label="Account">
+              <i class="fa-regular fa-user"></i></button
+            ><button
+              class="icon-btn"
+              id="cartButton"
+              aria-label="Shopping cart"
+            >
+              <i class="fa-solid fa-bag-shopping"></i
+              ><span class="cart-count" id="cartCount">0</span></button
+            ><button
+              class="icon-btn menu-btn"
+              id="menuButton"
+              aria-label="Open menu"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-content reveal">
+          <div class="eyebrow">The DS Furniture edit · Est. 2004</div>
+          <h1>Crafting timeless elegance & architectural comfort.</h1>
+          <p>
+            Bespoke solid-wood furniture, handcrafted luxury sofas, and modern
+            interior concepts engineered for a lifetime.
+          </p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#collections"
+              >Explore collections <i class="fa-solid fa-arrow-right"></i></a
+            ><a class="btn btn-outline" href="#contact">Book a consultation</a>
+          </div> <br /><br /><br /><br />
+        </div>
+        <div class="stats">
+          <div class="wrap stats-grid">
+            <div class="stat">20+ <small>Years of heritage</small></div>
+            <div class="stat">
+              15,000+ <small>Indian homes furnished</small>
+            </div>
+            <div class="stat">100% <small>Sustainable timber</small></div>
+            <div class="stat">10 year <small>Frame warranty</small></div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="collections">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">Find your expression</div>
+              <h2>Rooms with a point of view.</h2>
+            </div>
+            <p>
+              Thoughtful silhouettes, honest materials, and the quiet confidence
+              of pieces made to stay.
+            </p>
+          </div>
+          <div class="category-grid reveal">
+            <article class="category">
+              <img
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=85"
+                alt="Warm living room with sofa"
+              />
+              <div class="category-info">
+                <h3>Living & Lounge</h3>
+                <p>Modular sofas · Accent chairs · Teak tables</p>
+                <a href="#contact" class="category-link"
+                  >View collection <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </article>
+            <article class="category">
+              <img
+                src="https://images.unsplash.com/photo-1593642532400-2682810df593?auto=format&fit=crop&w=900&q=85"
+                alt="Executive wooden desk"
+              />
+              <div class="category-info">
+                <h3>Executive Office</h3>
+                <p>Desks · Ergonomic seating</p>
+              </div>
+            </article>
+            <article class="category">
+              <img
+                src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=85"
+                alt="Elegant dining table"
+              />
+              <div class="category-info">
+                <h3>Dining & Gathering</h3>
+                <p>Dining sets · Bar cabinets</p>
+              </div>
+            </article>
+            <article class="category tint">
+              <div class="category-info">
+                <h3>Bespoke Woodwork</h3>
+                <p>Wardrobes · TV units · Wall paneling</p>
+                <a href="#contact" class="category-link"
+                  >Start a project <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section light-band">
+        <div class="wrap split">
+          <div class="showcase reveal">
+            <img
+              class="showcase-main"
+              src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1100&q=85"
+              alt="Minimal luxury interior"
+            />
+            <div class="showcase-card">
+              <strong>Made for your everyday.</strong>
+              <p>Every line is considered. Every joint is built to last.</p>
+            </div>
+          </div>
+          <div class="split-copy reveal">
+            <div class="eyebrow">Beyond furniture</div>
+            <h2>Good design is felt before it is seen.</h2>
+            <p>
+              We bring together master artisans, material specialists, and
+              spatial thinkers to make rooms that feel instinctively yours.
+            </p>
+            <a class="btn btn-gold" href="#projects"
+              >Explore our projects <i class="fa-solid fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="section membership" id="club">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">DS Trade Club</div>
+              <h2>Designed to go further.</h2>
+            </div>
+            <p>
+              Better access, better margins, better work. A membership for those
+              shaping spaces professionally.
+            </p>
+          </div>
+          <div class="tiers reveal">
+            <article class="tier">
+              <h3>Homeowner</h3>
+              <div class="price">₹0 <small>/ forever</small></div>
+              <ul class="benefits">
+                <li>
+                  <i class="fa-solid fa-check"></i>Standard catalogue access
+                </li>
+                <li>
+                  <i class="fa-solid fa-check"></i>10-year structural warranty
+                </li>
+                <li>
+                  <i class="fa-solid fa-check"></i>Standard delivery across
+                  India
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn-outline">Get started</a>
+            </article>
+            <article class="tier featured">
+              <span class="tier-tag">Most popular</span>
+              <h3>Designer Pro</h3>
+              <div class="price">₹3,999 <small>/ month</small></div>
+              <ul class="benefits">
+                <li>
+                  <i class="fa-solid fa-check"></i>18% wholesale trade discount
+                </li>
+                <li>
+                  <i class="fa-solid fa-check"></i>Free fabric & wood swatch
+                  kits
+                </li>
+                <li><i class="fa-solid fa-check"></i>3D CAD library access</li>
+                <li>
+                  <i class="fa-solid fa-check"></i>Dedicated interior consultant
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn-gold">Join Designer Pro</a>
+            </article>
+            <article class="tier">
+              <h3>Enterprise</h3>
+              <div class="price">₹14,999 <small>/ month</small></div>
+              <ul class="benefits">
+                <li>
+                  <i class="fa-solid fa-check"></i>Custom batch manufacturing
+                </li>
+                <li><i class="fa-solid fa-check"></i>White-label options</li>
+                <li>
+                  <i class="fa-solid fa-check"></i>Priority white-glove
+                  installation
+                </li>
+                <li>
+                  <i class="fa-solid fa-check"></i>Site measurement visits
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn-outline">Talk to us</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="projects">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">Signature projects</div>
+              <h2>Spaces that stay with you.</h2>
+            </div>
+            <p>
+              From first sketch to final polish, we make considered spaces feel
+              effortless.
+            </p>
+          </div>
+          <div class="project-grid reveal">
+            <article class="project">
+              <img
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85"
+                alt="Luxury villa interior"
+              />
+              <div class="project-copy">
+                <small>Residential · South Delhi</small>
+                <h3>Luxury Villa</h3>
+                <p>
+                  Warm teak, tactile linen, and a home made for long lunches.
+                </p>
+              </div>
+            </article>
+            <article class="project">
+              <img
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+                alt="Modern office interior"
+              />
+              <div class="project-copy">
+                <small>Commercial · Bengaluru</small>
+                <h3>Tech Park Suite</h3>
+                <p>A calm, confident executive floor built for big thinking.</p>
+              </div>
+            </article>
+            <article class="project">
+              <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                alt="Heritage penthouse interior"
+              />
+              <div class="project-copy">
+                <small>Residential · Mumbai</small>
+                <h3>Heritage Penthouse</h3>
+                <p>
+                  Contemporary comfort in conversation with old-world character.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section light-band">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">The DS standard</div>
+              <h2>Details make the difference.</h2>
+            </div>
+          </div>
+          <div class="features reveal">
+            <div class="feature">
+              <i class="fa-solid fa-hands-holding-circle"></i>
+              <h3>20+ years legacy</h3>
+              <p>Master artisans and a practiced eye for proportion.</p>
+            </div>
+            <div class="feature">
+              <i class="fa-solid fa-leaf"></i>
+              <h3>Eco-sourced timber</h3>
+              <p>Seasoned teak and sheesham, chosen with care.</p>
+            </div>
+            <div class="feature">
+              <i class="fa-solid fa-ruler-combined"></i>
+              <h3>Tailored dimensions</h3>
+              <p>Made to work beautifully in your exact space.</p>
+            </div>
+            <div class="feature">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              <h3>German hardware</h3>
+              <p>Precision in every hinge, runner, and joint.</p>
+            </div>
+            <div class="feature">
+              <i class="fa-solid fa-shield-heart"></i>
+              <h3>Zero VOC finish</h3>
+              <p>Non-toxic polish for a healthier home.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="faqs">
+        <div class="wrap faq-wrap">
+          <div class="reveal">
+            <div class="eyebrow">Need to know</div>
+            <h2>Questions, considered.</h2>
+            <p style="margin-top: 20px; font-size: 14px">
+              A little clarity before we begin goes a long way.
+            </p>
+          </div>
+          <div class="faq-list reveal">
+            <div class="faq-item open">
+              <button class="faq-question">
+                Can you work with custom measurements?<i
+                  class="fa-solid fa-plus"
+                ></i>
+              </button>
+              <div class="faq-answer">
+                <div>
+                  Absolutely. Our design team can work from architectural
+                  drawings or arrange a site measurement visit for a precise
+                  fit.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                Do you deliver across India?<i class="fa-solid fa-plus"></i>
+              </button>
+              <div class="faq-answer">
+                <div>
+                  Yes. We offer insured delivery across India, with white-glove
+                  delivery and installation available in major cities.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                What does the warranty cover?<i class="fa-solid fa-plus"></i>
+              </button>
+              <div class="faq-answer">
+                <div>
+                  Our 10-year structural warranty covers manufacturing defects
+                  in the frame and joinery. Care guidance is provided with every
+                  piece.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                How should I care for my wood furniture?<i
+                  class="fa-solid fa-plus"
+                ></i>
+              </button>
+              <div class="faq-answer">
+                <div>
+                  Keep surfaces dry, avoid direct heat and sunlight, and use a
+                  soft, damp cloth. We also offer an annual care service.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section reviews">
+        <div class="wrap review-shell reveal">
+          <div class="eyebrow" style="justify-content: center">
+            Words from the room
+          </div>
+          <div class="quote-mark">“</div>
+          <div class="quote" id="quote">
+            DS understands that luxury is not about more. It is about the right
+            thing, made exceptionally well.
+          </div>
+          <div class="reviewer" id="reviewer">
+            Ananya Mehta <span>Principal Architect, Studio AM</span>
+          </div>
+          <div class="carousel-controls">
+            <button id="prevReview" aria-label="Previous review">
+              <i class="fa-solid fa-arrow-left"></i></button
+            ><button id="nextReview" aria-label="Next review">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="newsletter">
+          <div>
+            <div class="eyebrow">Stay in the know</div>
+            <h2>Make room for good design.</h2>
+            <p>New collections, studio stories, and considered inspiration.</p>
+          </div>
+          <form class="signup" id="signup">
+            <input
+              type="email"
+              placeholder="Your email address"
+              aria-label="Your email address"
+              required
+            /><button type="submit">
+              Subscribe <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+        <div class="footer-bottom">
+          <span>© DS Furniture Pvt. Ltd. All Rights Reserved.</span>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i></a
+            ><a href="#" aria-label="Pinterest"
+              ><i class="fa-brands fa-pinterest-p"></i></a
+            ><a href="#" aria-label="LinkedIn"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <a
+      class="wa"
+      href="https://wa.me/918601030795?text=Hi%20DS%20Furniture,%20I%20want%20to%20inquire%20about%20custom%20furniture"
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat with DS Furniture on WhatsApp"
+      ><i class="fa-brands fa-whatsapp"></i
+    ></a>
+    <div class="toast" id="toast">Added to your design bag.</div>
+    <div class="drawer-backdrop" id="drawerBackdrop">
+      <aside class="cart-drawer" aria-label="Shopping bag">
+        <div class="drawer-head">
+          <h3>Your design bag</h3>
+          <button class="drawer-close" id="drawerClose" aria-label="Close shopping bag"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body"><i class="fa-solid fa-bag-shopping"></i><span id="drawerText">Your bag is ready for something beautiful.</span></div>
+        <a class="btn btn-gold drawer-cta" href="#contact" id="drawerCta">Begin your enquiry <i class="fa-solid fa-arrow-right"></i></a>
+      </aside>
+    </div>
+    <script>
+      const menuButton = document.getElementById("menuButton"),
+        navLinks = document.getElementById("navLinks"),
+        cartCount = document.getElementById("cartCount"),
+        toast = document.getElementById("toast");
+      menuButton.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+        menuButton.querySelector("i").classList.toggle("fa-bars");
+        menuButton.querySelector("i").classList.toggle("fa-xmark");
+      });
+      document
+        .querySelectorAll('a[href^="#"]')
+        .forEach((link) =>
+          link.addEventListener("click", () =>
+            navLinks.classList.remove("open"),
+          ),
+        );
+      document.querySelectorAll(".category, .tier").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          if (!e.target.closest("a")) {
+            let count = Number(cartCount.textContent) + 1;
+            cartCount.textContent = count;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 1800);
+          }
+        });
+      });
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      function openDrawer() {
+        document.getElementById("drawerText").textContent = Number(cartCount.textContent)
+          ? `${cartCount.textContent} selected piece${Number(cartCount.textContent) > 1 ? "s" : ""} waiting in your design bag.`
+          : "Your bag is ready for something beautiful.";
+        drawerBackdrop.classList.add("open");
+      }
+      document.getElementById("cartButton").addEventListener("click", openDrawer);
+      document.getElementById("drawerClose").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+      drawerBackdrop.addEventListener("click", (e) => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open"); });
+      document.getElementById("drawerCta").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+      document
+        .querySelectorAll(".faq-question")
+        .forEach((button) =>
+          button.addEventListener("click", () =>
+            button.closest(".faq-item").classList.toggle("open"),
+          ),
+        );
+      const reviews = [
+        [
+          "DS understands that luxury is not about more. It is about the right thing, made exceptionally well.",
+          "Ananya Mehta",
+          "Principal Architect, Studio AM",
+        ],
+        [
+          "The process felt deeply personal, from the first sketch to the final installation. Our suite now feels unmistakably ours.",
+          "Rohan Kapoor",
+          "Homeowner, Mumbai",
+        ],
+        [
+          "Consistency is everything on a hospitality project. DS delivered on the detail, the timeline, and the promise.",
+          "Vikram Sethi",
+          "Developer, Sethi Hospitality",
+        ],
+      ];
+      let reviewIndex = 0;
+      function updateReview() {
+        document.getElementById("quote").textContent = reviews[reviewIndex][0];
+        document.getElementById("reviewer").innerHTML =
+          `${reviews[reviewIndex][1]}<span>${reviews[reviewIndex][2]}</span>`;
+      }
+      document.getElementById("nextReview").addEventListener("click", () => {
+        reviewIndex = (reviewIndex + 1) % reviews.length;
+        updateReview();
+      });
+      document.getElementById("prevReview").addEventListener("click", () => {
+        reviewIndex = (reviewIndex - 1 + reviews.length) % reviews.length;
+        updateReview();
+      });
+      document.getElementById("signup").addEventListener("submit", (e) => {
+        e.preventDefault();
+        toast.textContent = "Welcome to the DS journal.";
+        toast.classList.add("show");
+        e.target.reset();
+        setTimeout(() => {
+          toast.classList.remove("show");
+          toast.textContent = "Added to your design bag.";
+        }, 2200);
+      });
+      const observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          }),
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
